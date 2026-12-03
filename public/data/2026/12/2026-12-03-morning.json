@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "2026-12-03-morning",
+  "date": "2026-12-03",
+  "session": "morning",
+  "generatedAt": "2026-12-03T06:55:00-05:00",
+  "asset": "BTC-USDT",
+  "overallBias": "range",
+  "biasTilt": "bearish",
+  "confidence": 4,
+  "priceSnapshot": {
+    "value": 52896.5,
+    "currency": "USD",
+    "changePct": -10.25,
+    "source": "OKX BTC-USDT ticker",
+    "asOf": "2026-12-03T06:52:00-05:00",
+    "note": "changePct vs the OKX UTC-day open 58,939.5 (52,896.5/58,939.5-1 = -10.25%). -6.66% vs the midnight mark 56,668.6. Session range 02:05-06:52 COT from OKX 15m candles: 57,129.7 high at 02:00-03:00, then a 04:00 COT cascade from 55,902 to 52,077 (one 1H candle, -6.9%), chop 52.5-54.0k since.",
+    "sessionRange": {
+      "low": 52077.0,
+      "high": 57129.7
+    }
+  },
+  "decisionBox": {
+    "position": "HOLD",
+    "reduceIf": {
+      "price": 52077,
+      "confirmation": "4H close under 52,077 (cascade low) = no floor yet; target the 50x/25x long brackets 51,839/50,781. No discretionary spot sale at the flush low; the resting 50,600 x0.5 spot stop handles it."
+    },
+    "addIf": {
+      "price": 53300,
+      "confirmation": "OI below 1.983B (-2% vs 2.023B) AND L/S under 3.5, then a 1H close back above 53,300 = open the range-floor long (~45 USD 5x, stop 50,600 = 52,077 - 1x 4H ATR 1,401, TP 55,850/57,400, risk 2.26 USDT)."
+    },
+    "invalidatesAt": 50600,
+    "stopOrder": {
+      "recommended": true,
+      "price": 50600
+    },
+    "changed": "Versus the 2026-12-03 midnight (02:05 COT): -6.66% (56,668.6 -> 52,896.5), outside the 1% band, so the midnight 50% range call MISSED (its 28% bear leg paid). Its long zone 55,100-55,550 was crossed at 04:00 COT, but OI fell only 1.3% and L/S peaked at 4.29, so the filters blocked the long (its 54,200 stop would have been hit). The 55,134 4H-close reduce gate is pending the 07:00 COT close (trading ~2.3k below). Resting spot stop 54,200 x0.5 filled from the 52,077 low (ledger auto-exit). New spot stop 50,600 x0.5."
+  },
+  "probabilities": {
+    "bullish": 24.0,
+    "range": 50.0,
+    "bearish": 26.0
+  },
+  "levels": {
+    "support": [
+      52555,
+      52077,
+      51839,
+      50781
+    ],
+    "resistance": [
+      54038,
+      55134,
+      55855,
+      57035
+    ],
+    "liquidation": [
+      {
+        "price": 52543.1,
+        "side": "below",
+        "intensity": "medium",
+        "magnet": false,
+        "note": "Realized: OKX last 100 fills 06:37-06:44 COT, ~210.3k longs vs ~126.3k shorts liquidated (largest 55.6k long @52,543.1). Partly flushed."
+      },
+      {
+        "price": 51838.6,
+        "side": "below",
+        "intensity": "high",
+        "magnet": true,
+        "note": "Estimated leverage-bracket magnet \u2014 not exchange resting-order data (50x long, P x 0.98; L/S 3.65 crowded longs, just under the 52,077 cascade low)."
+      },
+      {
+        "price": 50780.6,
+        "side": "below",
+        "intensity": "high",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet \u2014 not exchange resting-order data (25x long, P x 0.96)."
+      },
+      {
+        "price": 53425.5,
+        "side": "above",
+        "intensity": "low",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet \u2014 not exchange resting-order data (100x short, P x 1.01)."
+      },
+      {
+        "price": 53954.4,
+        "side": "above",
+        "intensity": "medium",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet \u2014 not exchange resting-order data (50x short, P x 1.02; near the 54,038 1H high; 27-28k shorts liquidated at 52,92x at 06:41 COT)."
+      }
+    ],
+    "liquidityMagnet": {
+      "nearestAbove": 53954,
+      "nearestBelow": 51839,
+      "pull": "down",
+      "source": "OKX realized liquidations + L/S account ratio; leverage-bracket estimates",
+      "asOf": "2026-12-03T06:52:00-05:00",
+      "note": "A -6.7% cascade only cut OI 1.3% (2.023B -> 1.997B) and L/S is still 3.65 after a 4.29 peak: longs were not washed out, so the 50x long bracket 51.8k remains the larger pool. Funding flipped slightly negative (-0.0020%), the first sign of short crowding. Brackets are estimates, not exchange resting-order data."
+    }
+  },
+  "atr": {
+    "value": 1400.8,
+    "period": 14,
+    "pct": 2.65,
+    "source": "OKX 4H candles, Wilder ATR14 (1,400.8/52,896.5)",
+    "asOf": "2026-12-03T06:52:00-05:00"
+  },
+  "timeframes": [
+    {
+      "tf": "15m",
+      "rsi": 20.7,
+      "macd": {
+        "line": -1293.0,
+        "signal": -1217.2,
+        "hist": -75.7
+      },
+      "emas": {
+        "ema20": 54483.1,
+        "ema50": 56348.3,
+        "ema100": 57668.4,
+        "ema200": 58617.4
+      },
+      "structure": "Post-cascade base 52,555-53,343 for 90 minutes under the 15m EMA20 54,483; MACD histogram shrinking (-75.7), downside momentum fading.",
+      "bias": "bearish",
+      "source": "OKX public API (via Chrome, 06:52 COT)",
+      "asOf": "2026-12-03T06:52:00-05:00"
+    },
+    {
+      "tf": "1h",
+      "rsi": 12.5,
+      "macd": {
+        "line": -1599.3,
+        "signal": -939.5,
+        "hist": -659.8
+      },
+      "emas": {
+        "ema20": 57035.0,
+        "ema50": 58538.1,
+        "ema100": 59190.0,
+        "ema200": 59615.1
+      },
+      "structure": "04:00 COT capitulation candle 55,902 -> 52,077 (-6.9%, 4.3 1H ATR); two inside candles since. RSI 12.5 is extreme oversold, price 4.2k under the 1H EMA20.",
+      "bias": "bearish",
+      "source": "OKX public API (via Chrome, 06:52 COT)",
+      "asOf": "2026-12-03T06:52:00-05:00"
+    },
+    {
+      "tf": "4h",
+      "rsi": 21.3,
+      "macd": {
+        "line": -871.9,
+        "signal": -255.8,
+        "hist": -616.1
+      },
+      "emas": {
+        "ema20": 58873.6,
+        "ema50": 59791.7,
+        "ema100": 61760.2,
+        "ema200": 66662.5
+      },
+      "structure": "The 03:00 COT 4H candle (closes 07:00) is -5.8% with a 4.4k range (3.1 ATR), set to close under the Nov 21 low 55,134; EMA20 58,874 is far overhead.",
+      "bias": "bearish",
+      "source": "OKX public API (via Chrome, 06:52 COT)",
+      "asOf": "2026-12-03T06:52:00-05:00"
+    },
+    {
+      "tf": "daily",
+      "rsi": 18.0,
+      "macd": {
+        "line": -4057.0,
+        "signal": -4098.2,
+        "hist": 41.2
+      },
+      "emas": {
+        "ema20": 61848.7,
+        "ema50": 68374.0,
+        "ema100": 71634.1,
+        "ema200": 72496.2
+      },
+      "structure": "Dec 3 UTC day -10.2% (58,939.5 -> 52,896.5, low 52,077) breaks the Nov 21 cycle low 55,134; daily RSI 18. Daily MACD histogram still marginally positive (+41) but rolling over.",
+      "bias": "bearish",
+      "source": "OKX public API (via Chrome, 06:52 COT)",
+      "asOf": "2026-12-03T06:52:00-05:00"
+    }
+  ],
+  "operations": [
+    {
+      "horizon": "swing",
+      "market": "futures",
+      "action": "wait",
+      "entry": [
+        53300
+      ],
+      "stop": 50600,
+      "tp": [
+        55850,
+        57400
+      ],
+      "rr": 1.52,
+      "confidence": 4,
+      "hold": "days-weeks"
+    },
+    {
+      "horizon": "position",
+      "market": "spot",
+      "action": "hold",
+      "entry": null,
+      "stop": 50600,
+      "tp": [
+        55134,
+        57035
+      ],
+      "rr": null,
+      "confidence": 4,
+      "hold": "weeks-months"
+    },
+    {
+      "horizon": "spot_core",
+      "market": "spot",
+      "action": "HOLD",
+      "entry": null,
+      "stop": 50600,
+      "tp": [],
+      "rr": null,
+      "confidence": 4,
+      "hold": "long-term"
+    }
+  ],
+  "scalpContext": {
+    "intradayBias": "capitulation low with longs still crowded; longs only after OI < 1.983B and L/S < 3.5, fade bounces into 55.1-55.9k",
+    "longAbove": 53300,
+    "shortBelow": 52077,
+    "invalidates": 57100,
+    "note": "Scalp only the edges \u2014 live signals come from the chart, not this report."
+  },
+  "macro": {
+    "brent": {
+      "value": 93.56,
+      "changePct": -1.86
+    },
+    "dxy": {
+      "value": 104.887
+    },
+    "us10y": {
+      "value": 5.024
+    },
+    "etfFlows": {
+      "streakDays": 1,
+      "note": "Farside (read 06:50 COT): Dec 2 +190.2M (IBIT +221.5, FBTC -16.9, BITB -6.5, BTC -7.9) is the first inflow after 10 outflow days; Dec 3 not printed yet."
+    },
+    "liquidations": {
+      "longsUsd": 210263,
+      "shortsUsd": 126265,
+      "skew": 3.65,
+      "traders": null,
+      "openInterestUsd": 1997029276,
+      "note": "OKX BTC-USDT-SWAP, fresh 06:52 COT. Last 100 realized fills 06:37-06:44 COT: 210.3k longs / 126.3k shorts. Skew = OKX L/S account ratio 1H (3.65 at 06:00 COT; 4.29 peak at 03:00, 3.42 at 04:00). OI 1.997B (2.023B at midnight, -1.3%). Funding -0.0020%."
+    },
+    "fearGreed": 13,
+    "earnings": []
+  },
+  "nonCrypto": {
+    "indices": [
+      {
+        "ticker": "QQQ",
+        "price": 666.26,
+        "changePct": -0.56,
+        "bias": "range",
+        "note": "Dec 2 close -0.56% (last close, market closed; StockAnalysis history read 2026-12-02 19:35 COT, reused at 06:52 COT pre-market). 3.71% under the 21-day high.",
+        "dcaSignal": {
+          "percentileInMonth": 69,
+          "pctVs20dAvg": 0.89,
+          "pctFromHigh": -3.71,
+          "rsi14": 48.8,
+          "zone": "fair",
+          "note": "Computed from trailing daily closes \u2014 relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "QQQ \u2014 StockAnalysis",
+          "url": "https://stockanalysis.com/etf/qqq/"
+        }
+      },
+      {
+        "ticker": "VOO",
+        "price": 679.17,
+        "changePct": -0.02,
+        "bias": "range",
+        "note": "Dec 2 close -0.02% (last close, market closed; StockAnalysis history read 2026-12-02 19:35 COT, reused at 06:52 COT pre-market). 3.63% under the 21-day high.",
+        "dcaSignal": {
+          "percentileInMonth": 63,
+          "pctVs20dAvg": 0.42,
+          "pctFromHigh": -3.63,
+          "rsi14": 49.2,
+          "zone": "fair",
+          "note": "Computed from trailing daily closes \u2014 relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "VOO \u2014 StockAnalysis",
+          "url": "https://stockanalysis.com/etf/voo/"
+        }
+      },
+      {
+        "ticker": "JPXN",
+        "price": 99.67,
+        "changePct": 0.51,
+        "bias": "range",
+        "note": "Dec 2 close +0.51% (last close, market closed; StockAnalysis history read 2026-12-02 19:35 COT, reused at 06:52 COT pre-market). 1.99% under the 21-day high.",
+        "dcaSignal": {
+          "percentileInMonth": 80,
+          "pctVs20dAvg": 2.29,
+          "pctFromHigh": -1.99,
+          "rsi14": 53.1,
+          "zone": "rich",
+          "note": "Computed from trailing daily closes \u2014 relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "JPXN \u2014 StockAnalysis",
+          "url": "https://stockanalysis.com/etf/jpxn/"
+        }
+      }
+    ],
+    "stockWatchlist": []
+  },
+  "divergences": [],
+  "calibration": {
+    "priorReduceFired": false,
+    "actingHelped": true,
+    "rollingRecord": "Range calls 79% (n=317); morning 64% (n=106); last 30 graded 67% (playbook 2026-12-02 19:35).",
+    "note": "Midnight range call (50%) missed: -6.66% in 4.8h. Its 55,134 4H-close reduce gate is pending the 07:00 COT close (price ~2.3k below, will almost surely fire). Its long gate's OI/L-S filters failed again (OI -1.3%, L/S 4.29 peak), keeping the wallet out of a long that would have been stopped at 54,200; the resting spot stop 54,200 x0.5 sold 4.1% above the 52,077 low."
+  },
+  "sources": [
+    {
+      "title": "OKX public API \u2014 candles, ticker, OI, funding, L/S, liquidations",
+      "url": "https://www.okx.com/api/v5/"
+    },
+    {
+      "title": "Fear & Greed Index \u2014 alternative.me",
+      "url": "https://api.alternative.me/fng/?limit=2"
+    },
+    {
+      "title": "Bitcoin ETF flows \u2014 Farside",
+      "url": "https://farside.co.uk/btc/"
+    },
+    {
+      "title": "Brent / DXY / US10Y \u2014 CNBC",
+      "url": "https://www.cnbc.com/quotes/@LCO.1,.DXY,US10Y"
+    },
+    {
+      "title": "QQQ history \u2014 StockAnalysis",
+      "url": "https://stockanalysis.com/etf/qqq/history/"
+    },
+    {
+      "title": "VOO history \u2014 StockAnalysis",
+      "url": "https://stockanalysis.com/etf/voo/history/"
+    },
+    {
+      "title": "JPXN history \u2014 StockAnalysis",
+      "url": "https://stockanalysis.com/etf/jpxn/history/"
+    }
+  ]
+}
