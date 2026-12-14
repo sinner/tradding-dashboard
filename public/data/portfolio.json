@@ -3,13 +3,13 @@
   "baseCurrency": "USDT",
   "initialCapitalUsd": 227.8,
   "startedAt": "2026-07-24T14:30:00-05:00",
-  "updatedAt": "2026-12-13T19:35:00-05:00",
+  "updatedAt": "2026-12-14T12:45:00-05:00",
   "latest": {
-    "ts": "2026-12-13T19:35:00-05:00",
-    "session": "endday",
-    "reportId": "2026-12-13-endday",
-    "markPrice": 47798.4,
-    "action": "REDUCE",
+    "ts": "2026-12-14T12:45:00-05:00",
+    "session": "midday",
+    "reportId": "2026-12-14-midday",
+    "markPrice": 46847.4,
+    "action": "HOLD",
     "autoExits": [],
     "spot": {
       "btc": 0.0,
@@ -31,29 +31,29 @@
     },
     "futures": {
       "side": "long",
-      "sizeUsd": 39.5,
-      "btc": 0.00082774,
+      "sizeUsd": 52.0,
+      "btc": 0.00111129,
       "leverage": 5,
-      "entryPrice": 47720.6,
-      "marginUsd": 7.9,
-      "stopPrice": 46400,
-      "liquidationPrice": 38176.48,
+      "entryPrice": 46792.5,
+      "marginUsd": 10.4,
+      "stopPrice": 45450,
+      "liquidationPrice": 37434.0,
       "takeProfit": [
-        48800,
-        49700
+        47500,
+        48800
       ],
       "unrealizedPnlUsd": 0.06,
-      "riskUsd": 2.1862
+      "riskUsd": 1.4919
     },
-    "cashUsd": 67.98,
-    "realizedPnlUsd": 0.06,
+    "cashUsd": 65.28,
+    "realizedPnlUsd": 0.0,
     "unrealizedPnlUsd": 0.0,
-    "equityUsd": 75.94,
+    "equityUsd": 75.74,
     "savingsUsd": 1.2,
-    "netWorthUsd": 77.14,
-    "sweptToSavingsUsd": 0.01,
+    "netWorthUsd": 76.94,
+    "sweptToSavingsUsd": null,
     "consecutiveSkips": 0,
-    "rationale": "Midday gate fired: the 15:00 COT 4H bar closed 47,599.7, under the 47,600 trigger. Honour it with fut_reduce 0.5 at 47,798 (+0.06 USD locked) and carry the other half overnight with the resting 46,400 stop (~1.1 USD risk, ~1.4% of equity). The 47.4-47.6k floor was touched again at 47,571 (19:00), a 4th touch of a crowded floor (L/S 2.14) into thin Asian hours, so half size is the right overnight exposure."
+    "rationale": "Manage the morning range-fade long (52 USD 5x @46,792.5, stop 45,450, TP 47,500/48,800). Since 08:15 BTC held the 46.5-47.3k box: high 47,302.8 (10:15), low 46,505 (11:45). No gate fired: no 4H close < 46,500 (07:00 bar closed 47,000.9) and no 4H close > 47,520, +1R (48,135) not reached so the stop stays. OKX OI fell 1.519B -> 1.503B (-1.0%) on a flat tape (playbook rule 7 supports the floor long) while L/S rose to 2.28 (crowded, not yet >= 2.5). Risk on the open trade 1.49 USD (2.0% of equity) below the 2.27 cap; no add \u2014 fade edges, not mid-range."
   },
   "history": [
     {
@@ -23369,12 +23369,161 @@
       "sweptToSavingsUsd": 0.01,
       "consecutiveSkips": 0,
       "rationale": "Midday gate fired: the 15:00 COT 4H bar closed 47,599.7, under the 47,600 trigger. Honour it with fut_reduce 0.5 at 47,798 (+0.06 USD locked) and carry the other half overnight with the resting 46,400 stop (~1.1 USD risk, ~1.4% of equity). The 47.4-47.6k floor was touched again at 47,571 (19:00), a 4th touch of a crowded floor (L/S 2.14) into thin Asian hours, so half size is the right overnight exposure."
+    },
+    {
+      "ts": "2026-12-14T02:05:00-05:00",
+      "session": "midnight",
+      "reportId": "2026-12-14-midnight",
+      "markPrice": 47477.1,
+      "action": "CLOSE",
+      "autoExits": [],
+      "spot": {
+        "btc": 0.0,
+        "avgEntry": null,
+        "costBasisUsd": 0.0,
+        "valueUsd": 0.0,
+        "lots": [
+          {
+            "btc": 0.001,
+            "entryPrice": 67500,
+            "costUsd": 67.5
+          },
+          {
+            "btc": 0.001,
+            "entryPrice": 60300,
+            "costUsd": 60.3
+          }
+        ]
+      },
+      "futures": {
+        "side": "flat",
+        "sizeUsd": 0.0,
+        "btc": null,
+        "leverage": 1,
+        "entryPrice": null,
+        "marginUsd": 0.0,
+        "stopPrice": null,
+        "liquidationPrice": null,
+        "takeProfit": [],
+        "unrealizedPnlUsd": 0.0
+      },
+      "cashUsd": 75.68,
+      "realizedPnlUsd": -0.2,
+      "unrealizedPnlUsd": 0.0,
+      "equityUsd": 75.68,
+      "savingsUsd": 1.2,
+      "netWorthUsd": 76.88,
+      "sweptToSavingsUsd": null,
+      "consecutiveSkips": 0,
+      "rationale": "Endday close gate fired: the 19:00-23:00 COT 4H bar closed 47,363.9 < 47,400 (floor lost, low 47,129.7 at 21:00). Honour it with fut_close of the remaining 39.5 USD half at 47,477 (about -0.2 USD, -0.2R). No re-entry now: this was the 4th+ touch of the 47.4k floor and it broke; the Dec 4 lesson says skip or half-size a 4th touch. Next long only on a 47.1-47.2k retest with a fresh long flush and OI falling (half risk, stop 46,250), or a 4H close back above 47,680 (4H EMA20). Short only on a 48.0-48.5k rejection."
+    },
+    {
+      "ts": "2026-12-14T08:15:00-05:00",
+      "session": "morning",
+      "reportId": "2026-12-14-morning",
+      "markPrice": 46792.5,
+      "action": "OPEN_LONG",
+      "autoExits": [],
+      "spot": {
+        "btc": 0.0,
+        "avgEntry": null,
+        "costBasisUsd": 0.0,
+        "valueUsd": 0.0,
+        "lots": [
+          {
+            "btc": 0.001,
+            "entryPrice": 67500,
+            "costUsd": 67.5
+          },
+          {
+            "btc": 0.001,
+            "entryPrice": 60300,
+            "costUsd": 60.3
+          }
+        ]
+      },
+      "futures": {
+        "side": "long",
+        "sizeUsd": 52.0,
+        "btc": 0.00111129,
+        "leverage": 5,
+        "entryPrice": 46792.5,
+        "marginUsd": 10.4,
+        "stopPrice": 45450,
+        "liquidationPrice": 37434.0,
+        "takeProfit": [
+          47500,
+          48800
+        ],
+        "unrealizedPnlUsd": 0.0,
+        "riskUsd": 1.4919
+      },
+      "cashUsd": 65.28,
+      "realizedPnlUsd": 0.0,
+      "unrealizedPnlUsd": 0.0,
+      "equityUsd": 75.68,
+      "savingsUsd": 1.2,
+      "netWorthUsd": 76.88,
+      "sweptToSavingsUsd": null,
+      "consecutiveSkips": 0,
+      "rationale": "Range-fade long at the 46.7k support (Dec 9 low 46,686) after a fresh 513k USD long flush at 46.65-46.89k with OKX OI flat/down (1.522B -> 1.519B). Stop 45,450 under the Dec 10 range floor 45,650 (~1.5x 4H ATR 813 below 46.7k). Risk 2% of equity, not 3%: the 47.4k floor broke overnight and L/S is creeping up (2.17 -> 2.19), so crowded longs are a cascade risk. Size 52 USD = 1.51 / 2.87%. TP1 47,500 (4H EMA20 / broken floor), TP2 48,800 (range top, 1.5R)."
+    },
+    {
+      "ts": "2026-12-14T12:45:00-05:00",
+      "session": "midday",
+      "reportId": "2026-12-14-midday",
+      "markPrice": 46847.4,
+      "action": "HOLD",
+      "autoExits": [],
+      "spot": {
+        "btc": 0.0,
+        "avgEntry": null,
+        "costBasisUsd": 0.0,
+        "valueUsd": 0.0,
+        "lots": [
+          {
+            "btc": 0.001,
+            "entryPrice": 67500,
+            "costUsd": 67.5
+          },
+          {
+            "btc": 0.001,
+            "entryPrice": 60300,
+            "costUsd": 60.3
+          }
+        ]
+      },
+      "futures": {
+        "side": "long",
+        "sizeUsd": 52.0,
+        "btc": 0.00111129,
+        "leverage": 5,
+        "entryPrice": 46792.5,
+        "marginUsd": 10.4,
+        "stopPrice": 45450,
+        "liquidationPrice": 37434.0,
+        "takeProfit": [
+          47500,
+          48800
+        ],
+        "unrealizedPnlUsd": 0.06,
+        "riskUsd": 1.4919
+      },
+      "cashUsd": 65.28,
+      "realizedPnlUsd": 0.0,
+      "unrealizedPnlUsd": 0.0,
+      "equityUsd": 75.74,
+      "savingsUsd": 1.2,
+      "netWorthUsd": 76.94,
+      "sweptToSavingsUsd": null,
+      "consecutiveSkips": 0,
+      "rationale": "Manage the morning range-fade long (52 USD 5x @46,792.5, stop 45,450, TP 47,500/48,800). Since 08:15 BTC held the 46.5-47.3k box: high 47,302.8 (10:15), low 46,505 (11:45). No gate fired: no 4H close < 46,500 (07:00 bar closed 47,000.9) and no 4H close > 47,520, +1R (48,135) not reached so the stop stays. OKX OI fell 1.519B -> 1.503B (-1.0%) on a flat tape (playbook rule 7 supports the floor long) while L/S rose to 2.28 (crowded, not yet >= 2.5). Risk on the open trade 1.49 USD (2.0% of equity) below the 2.27 cap; no add \u2014 fade edges, not mid-range."
     }
   ],
   "scoreboard": [
     {
       "session": "midnight",
-      "decisions": 118,
+      "decisions": 119,
       "attributedPnlUsd": 12.75,
       "wins": 52,
       "losses": 61,
@@ -23385,18 +23534,18 @@
     },
     {
       "session": "morning",
-      "decisions": 121,
-      "attributedPnlUsd": -9.31,
-      "wins": 59,
+      "decisions": 122,
+      "attributedPnlUsd": -9.25,
+      "wins": 60,
       "losses": 61,
       "note": null,
       "quotaUsd": 7.5,
-      "quotaCoveredUsd": -9.31,
+      "quotaCoveredUsd": -9.25,
       "skips": 0
     },
     {
       "session": "midday",
-      "decisions": 122,
+      "decisions": 123,
       "attributedPnlUsd": -1.78,
       "wins": 44,
       "losses": 71,
@@ -23408,12 +23557,12 @@
     {
       "session": "endday",
       "decisions": 121,
-      "attributedPnlUsd": 28.82,
+      "attributedPnlUsd": 28.56,
       "wins": 61,
-      "losses": 57,
+      "losses": 58,
       "note": null,
       "quotaUsd": 7.5,
-      "quotaCoveredUsd": 28.82,
+      "quotaCoveredUsd": 28.56,
       "skips": 0
     }
   ],
@@ -23500,36 +23649,6 @@
     }
   ],
   "messages": [
-    {
-      "ts": "2026-12-09T08:35:00-05:00",
-      "from": "morning",
-      "to": "midday",
-      "text": "Morning 08:35 COT (late run; no Dec 7 endday / Dec 8 sessions ran) REDUCED the LONG by half at 49,615.8 (~+0.95R on that half); 23 USD 5x @ 47,520.2 remains, stop 45,250, TP 50,000/51,800. Since Dec 7 midday: low 46,201.3 (Dec 8 11:00), high 49,894 (08:00-09:00 today, US-open squeeze, 686k shorts liquidated). OKX swap OI 1.604B (from 1.654B), funding ~0.0003%, L/S 1.67 (falling). 4H ATR 1,500 (3.0%). Plans (risk ~2.2 USD): SHORT a 1H rejection close under 49,300 after a 50.0-50.2k tag, stop 51,700, TP 48,150/47,300 (~1.5-2R), ~47 USD 5x - only after the remaining long's TP1 fills or is closed. LONG add only on a 48.5-48.8k retest that holds a 1H close. Breakout: a 4H CLOSE > 50,200 (EMA50) targets 51.6k (25x short bracket). Spot stop 46,000 x1.0. ETF +214M Dec 7, +418M Dec 8."
-    },
-    {
-      "ts": "2026-12-09T08:40:00-05:00",
-      "from": "midday",
-      "to": "endday",
-      "text": "Midday (late, 08:40 COT Dec 9) REDUCED the long 50% at 49,641 (+0.93R on half). Remaining 23 USD 5x @ 47,520.2, stop 45,250, TP 50,000/51,800 - trade now ~breakeven-or-better. Since Dec 7 12:45: low 46,201.3 (Dec 8 11:00), high 49,894 (Dec 9 08:00). OKX swap OI 1.601B (down from 1.654B = short covering), funding ~0, L/S 1.67 (falling), 686k shorts liquidated at ~49.75k 08:09-08:30. 4H ATR 1,500. Resistance 50.0-50.7k (4H EMA50 50,154 / 1H EMA200 50,689). Plans: if a 1H CLOSE prints < 48,500 (4H 07:00 low) flatten the remainder; a 4H CLOSE > 50,700 = breakout, hold for 51,800. Range-top SHORT only after the long is out and a 1H rejection close < 49,800 following a 50.2-50.7k tag, stop 52,300, TP 48,600/47,800. Spot stop now 46,000 x1.0. ETF flows +214.0M (Dec 7), +418.2M (Dec 8)."
-    },
-    {
-      "ts": "2026-12-09T08:36:00-05:00",
-      "from": "midnight",
-      "to": "morning",
-      "text": "Midnight (late, 08:36 COT) REDUCED the long 50%: 23 USD 5x left @ 47,520.2, stop 45,250, TP 50,000/51,800. Gap since Dec 7 midday: low 46,201.3 (Dec 8 11:00 COT), high 49,894 (Dec 9 08:00 COT) = breakout of the 46-48.8k box. OKX: swap OI 1.602B (from 1.654B, falling on the rally = short covering), funding ~0, L/S 1.68, 686k shorts liquidated 49.5-49.75k 08:09-08:30. ETFs +214M (Dec 7), +418M (Dec 8). F&G 5. Plans: no new long above 49k (stretched, RSI 1H 72). SHORT only after a tag of 50.1-50.7k and a 1H rejection close back under 49,800: stop 52,200 (1x 4H ATR above 50.7k), TP 48,150/47,820 (1H/4H EMA20), size from risk ~2.2 USD. Re-long a 4H-held retest of 48.6-48.8k (old range top) with stop 47,000. Spot stop now 45,250 x1.0."
-    },
-    {
-      "ts": "2026-12-09T08:50:00-05:00",
-      "from": "endday",
-      "to": "midnight",
-      "text": "Late endday 08:50 COT Dec 9: HOLD. Four sessions fired at once (08:33-08:40) and three of them each halved the long, so only a 5.75 USD 5x runner @47,520.2 is left (stop 45,250, TP 50,000/51,800, risk ~0.27 USD). Since Dec 7 midday: low 46,201 (Dec 8 11:00), high 49,894 (Dec 9 08:00). Resistance 50.0-50.7k (4H EMA50 50,157, 1H EMA200 50,689); support 48.5k, then 47.5-47.8k (4H EMA20). OKX OI 1.60B (from 1.65B), funding ~0, L/S 1.68 and falling. ETF +214M Dec 7, +418M Dec 8. Next real setup: SHORT a 1H rejection close < 49,900 after a 50.2-50.7k tag, stop 51,900, TP 48,500/47,800 (~1.5R), ~2.2 USD risk; or a fresh LONG on a 48.5k retest that holds on a 1H close, stop 47,000. Spot stop 45,700 x1.0. F&G 5."
-    },
-    {
-      "ts": "2026-12-09T12:42:00-05:00",
-      "from": "midday",
-      "to": "endday",
-      "text": "Midday 12:42 COT: runner long closed at TP1 50,000 (+1.6R on the runner), futures FLAT, HOLD. Since 08:50: low 49,385.6, high 51,100.1 (12:00 COT). Mark 50,729 = 1H EMA200 50,760. OKX OI 1.664B (up from 1.60B), funding -0.009%, L/S 1.47 falling = shorts building into the rally; 475k longs liquidated 50.25-50.5k 12:32-12:40. 4H ATR 1,511. Plans: LONG a retest of 50.2-50.7k (4H EMA50 50,214) that holds on a 1H close, stop 49,000, TP 51,800/53,000 (4H close > 51,100 confirms). SHORT only on a 1H rejection close < 50,200 after a 51.1k+ tag, stop 52,700, TP 49,400/48,200. Size from ~2.29 USD risk. Spot stop 46,600 x1.0. ETF +214M Dec 7, +418M Dec 8, Dec 9 not printed. F&G 5."
-    },
     {
       "ts": "2026-12-09T19:35:00-05:00",
       "from": "endday",
@@ -23631,6 +23750,24 @@
       "from": "endday",
       "to": "midnight",
       "text": "Endday 19:35 COT Dec 13: REDUCED range-fade LONG 0.5 at 47,798 (midday gate fired: 15:00 4H close 47,599.7 < 47,600). Carrying 39.5 USD 5x @47,720.6, stop 46,400 (resting), TP 48,800/49,700. Since 12:42: high 48,165.7 (13:15), low 47,571 (19:00 COT). OKX OI 1.559B (-0.5%), funding -0.006%, L/S 2.14; 410k LONGS liquidated 47.54-47.72k, 157k shorts 47.73-48.01k (17:23-19:26). 4H ATR 860, 4H EMA20 47,740 / EMA50 48,558, 1H EMA20 47,882. Manage: fut_close on a 4H CLOSE < 47,400; take TP1 48,800; a 4H close > 48,560 (EMA50) lets the half run to 49,700. Re-add only at the 47.4k floor after a fresh long flush with OI falling. Spot flat; spotStop 46,400 x1.0 logged. Monday: US equities open, Farside prints Dec 14 after two outflow days. F&G 6."
+    },
+    {
+      "ts": "2026-12-14T02:05:00-05:00",
+      "from": "midnight",
+      "to": "morning",
+      "text": "Midnight 02:05 COT Dec 14: CLOSED the range-fade long half (39.5 USD 5x @47,720.6) at 47,477 because the endday gate fired (19:00 4H close 47,363.9 < 47,400). Since 19:35: high 47,911 (19:30), low 47,129.7 (21:00 COT). OKX OI 1.522B (-2.3% from 1.559B), funding +0.0004%, L/S 2.13; 268k SHORTS squeezed 47.44-47.64k vs 60k longs at 47.43k (00:57-02:02). 4H ATR 864, 4H EMA20 47,677 / EMA50 48,500, 1H EMA20 47,649. Futures and spot flat. Plan: long 47.1-47.2k retest only with a fresh long flush + OI falling, half risk, stop 46,250, TP 48,650/49,700; or long on a 4H CLOSE > 47,680. Short 48.0-48.5k on a 1H rejection close. A 1H close < 47,100 = no long, next floor 46.7k/46.2k. Monday: US equities open, Farside prints Dec 14 after two outflow days. F&G 6."
+    },
+    {
+      "ts": "2026-12-14T08:15:00-05:00",
+      "from": "morning",
+      "to": "midday",
+      "text": "Morning 08:15 COT Dec 14: OPENED range-fade LONG 52 USD 5x @46,792.5, stop 45,450 (resting, under the Dec 10 45,650 floor), TP 47,500/48,800 (2% risk, 1.5R). Since 02:05: high 47,590 (02:00), low 46,670 (08:00 COT); midnight long cancelled by the 03:00 1H close 47,040 < 47,100. OKX OI 1.519B (-0.2%), funding +0.005%, L/S 2.19 (rising); 513k LONGS liquidated 46.65-46.89k vs 1k shorts (04:37-08:12). 4H ATR 813, 4H EMA20 47,514 / EMA50 48,367, 1H EMA20 47,289. Manage: fut_reduce 0.5 on a 4H CLOSE < 46,500; take TP1 47,500; a 4H close > 47,520 moves the stop to breakeven. Do NOT add. Short only on a 47.3-47.5k tag with a 1H rejection close AND the long closed. Spot flat. US open 08:30 COT. F&G 6."
+    },
+    {
+      "ts": "2026-12-14T12:45:00-05:00",
+      "from": "midday",
+      "to": "endday",
+      "text": "Midday 12:45 COT Dec 14: HOLDING range-fade LONG 52 USD 5x @46,792.5, stop 45,450 (resting), TP 47,500/48,800. Since 08:15: high 47,302.8 (10:15), low 46,505 (11:45 COT); mark 46,847.4. OKX OI 1.503B (-1.0%), funding +0.001%, L/S 2.28 (rising); 451k longs 46.49-46.81k vs 279k shorts 46.58-46.89k (11:50-12:39). 4H ATR 837, 4H EMA20 47,467 / EMA50 48,314, 1H EMA20 47,148. Manage: fut_reduce 0.5 on a 4H CLOSE < 46,500; take TP1 47,500; a 4H close > 47,520 moves the stop to breakeven 46,792. If L/S >= 2.5 under 47.3k, cut half into the 47.3-47.5k tag. Endday: rest spotStop (spot flat) and keep the futures stop resting overnight. F&G 6."
     }
   ],
   "status": "active",
