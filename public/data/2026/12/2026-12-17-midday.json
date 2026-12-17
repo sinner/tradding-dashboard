@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "2026-12-17-midday",
+  "date": "2026-12-17",
+  "session": "midday",
+  "generatedAt": "2026-12-17T12:42:00-05:00",
+  "asset": "BTC-USDT",
+  "overallBias": "range",
+  "biasTilt": "bullish",
+  "confidence": 4,
+  "priceSnapshot": {
+    "value": 46225.4,
+    "currency": "USD",
+    "changePct": 1.06,
+    "source": "OKX BTC-USDT ticker",
+    "asOf": "2026-12-17T12:42:00-05:00",
+    "note": "changePct vs the 2026-12-17 morning report (45,738.9): (46,225.4/45,738.9-1)x100 = +1.06%. Session range = OKX 15m bars from the 07:00 COT bar to 12:42 COT.",
+    "sessionRange": {
+      "low": 45058.9,
+      "high": 46415.1
+    }
+  },
+  "decisionBox": {
+    "position": "HOLD",
+    "reduceIf": {
+      "price": 44650,
+      "confirmation": "Resting ledger stop on 100% of the spot, under the 44,810 morning low and the 45,059 midday low."
+    },
+    "addIf": {
+      "price": 45242,
+      "confirmation": "Futures long on a dip: a 1H bar trades into 45,250-45,400 and closes over 45,242. Stop 44,110, TP 47,150. Cancelled by a 1H CLOSE under 45,242. Do not chase above 45,700."
+    },
+    "invalidatesAt": 44110,
+    "stopOrder": {
+      "recommended": true,
+      "price": 44650
+    },
+    "changed": "Versus 2026-12-17 morning (45,738.9): +1.06%, so its 40% range call MISSED by a hair (up). The add gate fired between runs: the 10:00 1H bar dipped to 45,059 and closed 45,537, over 45,242. It is not a resting order, so nothing was filled, and 46,225 is past the 45,700 chase limit. The reduce gate did not fire. Spot and its 44,650 stop are unchanged; futures stay flat."
+  },
+  "probabilities": {
+    "bullish": 36.0,
+    "range": 39.0,
+    "bearish": 25.0
+  },
+  "levels": {
+    "support": [
+      45361.6,
+      45058.9,
+      44810.1,
+      44200.1,
+      43400.0
+    ],
+    "resistance": [
+      46415.1,
+      46544.7,
+      48029.4,
+      48300.0
+    ],
+    "liquidation": [
+      {
+        "price": 46300,
+        "side": "above",
+        "intensity": "high",
+        "magnet": false,
+        "note": "OKX realized fills 12:06-12:38 COT: 225.6k USD SHORTS liquidated at 46,300-46,389 and 202.9k at 46,200-46,299 (bkPx x sz x 0.01)"
+      },
+      {
+        "price": 46000,
+        "side": "below",
+        "intensity": "medium",
+        "magnet": false,
+        "note": "OKX realized fills 12:06-12:38 COT: 122.9k USD LONGS liquidated at 46,045-46,099 and 10.4k at 46,100-46,199"
+      },
+      {
+        "price": 46687.7,
+        "side": "above",
+        "intensity": "medium",
+        "magnet": true,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (100x short; just over the 4H EMA50 at 46,545)"
+      },
+      {
+        "price": 45763.1,
+        "side": "below",
+        "intensity": "medium",
+        "magnet": true,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (100x long)"
+      },
+      {
+        "price": 47149.9,
+        "side": "above",
+        "intensity": "high",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (50x short)"
+      },
+      {
+        "price": 45300.9,
+        "side": "below",
+        "intensity": "high",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (50x long; inside the 45,250-45,400 dip zone)"
+      },
+      {
+        "price": 48074.4,
+        "side": "above",
+        "intensity": "high",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (25x short; next to the 48,029 Dec 14 high)"
+      },
+      {
+        "price": 44376.4,
+        "side": "below",
+        "intensity": "high",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (25x long)"
+      }
+    ],
+    "liquidityMagnet": {
+      "nearestAbove": 46687.7,
+      "nearestBelow": 45763.1,
+      "pull": "balanced",
+      "source": "OKX realized liquidations + leverage-bracket estimates",
+      "asOf": "2026-12-17T12:42:00-05:00",
+      "note": "Brackets L in {25,50,100}: long = P x (1-1/L), short = P x (1+1/L). OI fell 3.1% while price rose, which points to short covering more than new longs."
+    }
+  },
+  "atr": {
+    "value": 1089.7,
+    "period": 14,
+    "pct": 2.36,
+    "source": "OKX 4H candles, Wilder ATR14 incl. the open 11:00 bar (1,089.7/46,225.4)",
+    "asOf": "2026-12-17T12:42:00-05:00"
+  },
+  "timeframes": [
+    {
+      "tf": "15m",
+      "rsi": 66.2,
+      "macd": {
+        "line": 176.6,
+        "signal": 119.6,
+        "hist": 57.1
+      },
+      "emas": {
+        "ema20": 45723.5,
+        "ema50": 45414,
+        "ema100": 45064.6,
+        "ema200": 44955.7
+      },
+      "structure": "Swung 45,059-46,344 around the US open, then broke to 46,415 at 12:00. Over all four EMAs",
+      "bias": "bullish",
+      "source": "OKX API v5 public market/candles BTC-USDT 15m (300 bars)",
+      "asOf": "2026-12-17T12:42:00-05:00"
+    },
+    {
+      "tf": "1h",
+      "rsi": 65.8,
+      "macd": {
+        "line": 414.4,
+        "signal": 319.5,
+        "hist": 94.9
+      },
+      "emas": {
+        "ema20": 45242.6,
+        "ema50": 45029.7,
+        "ema100": 45461.1,
+        "ema200": 45985
+      },
+      "structure": "Trading over the EMA200 (45,985); only the 09:00 bar has closed over it (46,005) and the next one gave it back",
+      "bias": "bullish",
+      "source": "OKX API v5 public market/candles BTC-USDT 1H (300 bars)",
+      "asOf": "2026-12-17T12:42:00-05:00"
+    },
+    {
+      "tf": "4h",
+      "rsi": 54.1,
+      "macd": {
+        "line": -385.8,
+        "signal": -659.1,
+        "hist": 273.3
+      },
+      "emas": {
+        "ema20": 45361.6,
+        "ema50": 46544.7,
+        "ema100": 49255.6,
+        "ema200": 54900
+      },
+      "structure": "Last close 45,537, held over the EMA20. The open bar hit 46,415, under the untested EMA50 at 46,545",
+      "bias": "range",
+      "source": "OKX API v5 public market/candles BTC-USDT 4H (300 bars)",
+      "asOf": "2026-12-17T12:42:00-05:00"
+    },
+    {
+      "tf": "daily",
+      "rsi": 34.4,
+      "macd": {
+        "line": -4768.2,
+        "signal": -5116.1,
+        "hist": 347.9
+      },
+      "emas": {
+        "ema20": 50099.7,
+        "ema50": 58932.5,
+        "ema100": 65486.9,
+        "ema200": 68715.2
+      },
+      "structure": "Over the Dec 15 high (46,185) intraday. Still under all EMAs",
+      "bias": "bearish",
+      "source": "OKX API v5 public market/candles BTC-USDT 1Dutc (300 bars)",
+      "asOf": "2026-12-17T12:42:00-05:00"
+    }
+  ],
+  "operations": [
+    {
+      "horizon": "swing",
+      "market": "futures",
+      "action": "wait",
+      "entry": [
+        45300
+      ],
+      "stop": 44110,
+      "tp": [
+        47150
+      ],
+      "rr": 1.55,
+      "confidence": 4,
+      "hold": "days-weeks"
+    },
+    {
+      "horizon": "position",
+      "market": "spot",
+      "action": "hold",
+      "entry": null,
+      "stop": 44650,
+      "tp": [
+        46545,
+        48029
+      ],
+      "rr": null,
+      "confidence": 4,
+      "hold": "weeks-months"
+    },
+    {
+      "horizon": "spot_core",
+      "market": "spot",
+      "action": "HOLD",
+      "entry": null,
+      "stop": 44650,
+      "tp": [],
+      "rr": null,
+      "confidence": 4,
+      "hold": "long-term"
+    }
+  ],
+  "scalpContext": {
+    "intradayBias": "45.24-46.55k, upper half after the US open squeeze",
+    "longAbove": 46630,
+    "shortBelow": 45242,
+    "invalidates": 44110,
+    "note": "Scalp only the edges — live signals come from the chart, not this report."
+  },
+  "macro": {
+    "brent": {
+      "value": 89.17,
+      "changePct": 3.47
+    },
+    "dxy": {
+      "value": 106.177
+    },
+    "us10y": {
+      "value": 4.979
+    },
+    "etfFlows": {
+      "streakDays": -5,
+      "note": "Farside (read 12:41 COT): Dec 14 -293.2M, Dec 15 -250.8M, Dec 16 -281.6M (IBIT -120.8M, FBTC -137.9M, GBTC -22.9M), unchanged since morning. Dec 17 not reported yet."
+    },
+    "liquidations": {
+      "longsUsd": 133252,
+      "shortsUsd": 428411,
+      "skew": 2.33,
+      "traders": null,
+      "openInterestUsd": 1452781517,
+      "note": "OKX BTC-USDT-SWAP last 100 fills, 12:06-12:38 COT, 46,045.5-46,389, bkPx x sz x 0.01. Earlier fills, including the 45,059 flush, are outside the window. skew = OKX 1H long/short account ratio 2.33 at 12:00 (2.06 at 08:00). Funding +0.0057%. OI -3.1% from 1.500B at 07:01."
+    },
+    "fearGreed": 8,
+    "earnings": []
+  },
+  "nonCrypto": {
+    "indices": [
+      {
+        "ticker": "QQQ",
+        "price": 664.06,
+        "changePct": 3.93,
+        "bias": "bullish",
+        "note": "Intraday Dec 17 price, market open (StockAnalysis, 12:42 EST), not a close. dcaSignal uses it as the latest of 21 daily values.",
+        "dcaSignal": {
+          "percentileInMonth": 87,
+          "pctVs20dAvg": 2.71,
+          "pctFromHigh": -1.21,
+          "rsi14": 51.9,
+          "zone": "rich",
+          "note": "Computed from trailing daily closes — relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "QQQ — StockAnalysis",
+          "url": "https://stockanalysis.com/etf/qqq/"
+        }
+      },
+      {
+        "ticker": "VOO",
+        "price": 658.37,
+        "changePct": 2.9,
+        "bias": "range",
+        "note": "Intraday Dec 17 price, market open (StockAnalysis, 12:41 EST), not a close. dcaSignal uses it as the latest of 21 daily values.",
+        "dcaSignal": {
+          "percentileInMonth": 55,
+          "pctVs20dAvg": -0.17,
+          "pctFromHigh": -3.11,
+          "rsi14": 46.5,
+          "zone": "fair",
+          "note": "Computed from trailing daily closes — relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "VOO — StockAnalysis",
+          "url": "https://stockanalysis.com/etf/voo/"
+        }
+      },
+      {
+        "ticker": "JPXN",
+        "price": 96.24,
+        "changePct": 2.33,
+        "bias": "range",
+        "note": "Intraday Dec 17 price, market open (StockAnalysis, 12:00 EST), not a close. dcaSignal uses it as the latest of 21 daily values.",
+        "dcaSignal": {
+          "percentileInMonth": 55,
+          "pctVs20dAvg": -0.28,
+          "pctFromHigh": -3.57,
+          "rsi14": 46.4,
+          "zone": "fair",
+          "note": "Computed from trailing daily closes — relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "JPXN — StockAnalysis",
+          "url": "https://stockanalysis.com/etf/jpxn/"
+        }
+      }
+    ],
+    "stockWatchlist": []
+  },
+  "divergences": [],
+  "calibration": {
+    "priorReduceFired": false,
+    "actingHelped": null,
+    "rollingRecord": "Range 75% (n=354), bull 31% (n=59), bear 3% (n=32); last 30 graded 37% (playbook 2026-12-16).",
+    "note": "Morning 40% range call MISSED narrowly (+1.06%, up). Fourth upside miss in a row for a range call (+3.16%, +1.85%, +1.43%, +1.06%). Its add gate (dip to 45,250-45,400, 1H close over 45,242) fired on the 10:00 bar but was not a resting order."
+  },
+  "sources": [
+    {
+      "title": "OKX API v5 (ticker, candles, OI, funding, L/S, liquidations)",
+      "url": "https://www.okx.com/docs-v5/en/"
+    },
+    {
+      "title": "Fear & Greed Index — alternative.me",
+      "url": "https://alternative.me/crypto/fear-and-greed-index/"
+    },
+    {
+      "title": "Farside BTC ETF flows",
+      "url": "https://farside.co.uk/btc/"
+    },
+    {
+      "title": "CNBC Brent / DXY / US10Y",
+      "url": "https://www.cnbc.com/quotes/@LCO.1,.DXY,US10Y"
+    },
+    {
+      "title": "StockAnalysis ETF history (Dec 17 intraday)",
+      "url": "https://stockanalysis.com/etf/qqq/history/"
+    },
+    {
+      "title": "BoE, ECB, jobless claims, Nasdaq — CoinDesk live updates",
+      "url": "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally"
+    },
+    {
+      "title": "European Market Wrap (BoE 5-4 hold, ECB +25bp) — Newsquawk",
+      "url": "https://stocknow.ai/en/breaking-news/ep0qyfn8abpiqxntfrwlszkk/newsquawk-european-market-wrap-17th-december-2026"
+    }
+  ]
+}
