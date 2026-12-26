@@ -1,0 +1,389 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "2026-12-26-morning",
+  "date": "2026-12-26",
+  "session": "morning",
+  "generatedAt": "2026-12-26T07:10:00-05:00",
+  "asset": "BTC-USDT",
+  "overallBias": "range",
+  "biasTilt": "bullish",
+  "confidence": 4,
+  "priceSnapshot": {
+    "value": 49280.0,
+    "currency": "USD",
+    "changePct": 0.68,
+    "source": "OKX BTC-USDT ticker",
+    "asOf": "2026-12-26T07:00:00-05:00",
+    "note": "changePct vs today's midnight report: (49,280.0/48,947.8-1)x100 = +0.68%. Session range = OKX 1m bars 02:05-07:00 COT: low 48,666.7 at 05:06, high 49,467.8 at 05:58.",
+    "sessionRange": {
+      "low": 48666.7,
+      "high": 49467.8
+    }
+  },
+  "decisionBox": {
+    "position": "HOLD",
+    "reduceIf": {
+      "price": 48163.1,
+      "confirmation": "A 4H CLOSE under 48,163 (Dec 24 low) breaks the range low: close the futures long at the next run without waiting for the 47,671 stop."
+    },
+    "addIf": {
+      "price": 51100.1,
+      "confirmation": "A 4H CLOSE over 51,100 (Dec 9 high) breaks the range top and opens the 4H EMA200 at 51,752. The open long takes profit at 51,000, before that. Do not add to it on the way."
+    },
+    "invalidatesAt": 48163.1,
+    "stopOrder": {
+      "recommended": true,
+      "price": 47671.0
+    },
+    "changed": "Midnight's 40% range call HIT (+0.68%, limit 1%), the first hit after nine misses. No gate fired: the 4H bars closed at 49,234.0 (03:00 COT) and 49,279.9 (07:00 COT). A dip to 48,666.7 at 05:06 went under the daily EMA20 and was bought back within the hour. The futures long stays open at +0.26R, with the same stop and target."
+  },
+  "probabilities": {
+    "bullish": 32.0,
+    "range": 42.0,
+    "bearish": 26.0
+  },
+  "levels": {
+    "support": [
+      48725.5,
+      48666.7,
+      48163.1,
+      47670.5
+    ],
+    "resistance": [
+      49467.8,
+      49974.9,
+      50292.9,
+      50710.4,
+      51100.1
+    ],
+    "liquidation": [
+      {
+        "price": 49300,
+        "side": "above",
+        "intensity": "high",
+        "magnet": false,
+        "note": "OKX realized fills 05:53-06:03 COT: 706k USD SHORTS liquidated at 49,300-49,399 (bkPx x sz x 0.01)"
+      },
+      {
+        "price": 49400,
+        "side": "above",
+        "intensity": "low",
+        "magnet": false,
+        "note": "OKX realized fills 05:53-06:03 COT: 68k USD SHORTS liquidated at 49,400-49,499"
+      },
+      {
+        "price": 49772.8,
+        "side": "above",
+        "intensity": "medium",
+        "magnet": true,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (100x short; under the 49,975 level)"
+      },
+      {
+        "price": 48787.2,
+        "side": "below",
+        "intensity": "medium",
+        "magnet": true,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (100x long; just over the daily EMA20 at 48,726)"
+      },
+      {
+        "price": 50265.6,
+        "side": "above",
+        "intensity": "high",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (50x short; next to the 50,293 high of Dec 25)"
+      },
+      {
+        "price": 48294.4,
+        "side": "below",
+        "intensity": "high",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (50x long; just over the 48,163 range low)"
+      },
+      {
+        "price": 51251.2,
+        "side": "above",
+        "intensity": "medium",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (25x short; over the 51,100 range top)"
+      },
+      {
+        "price": 47308.8,
+        "side": "below",
+        "intensity": "medium",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (25x long; under the 47,671 stop)"
+      }
+    ],
+    "liquidityMagnet": {
+      "nearestAbove": 49772.8,
+      "nearestBelow": 48787.2,
+      "pull": "balanced",
+      "source": "OKX realized liquidations + leverage-bracket estimates",
+      "asOf": "2026-12-26T07:00:00-05:00",
+      "note": "Brackets L in {25,50,100}: long = P x (1-1/L), short = P x (1+1/L), P = 49,280.0. Pull is a judgement: both nearest brackets are 493 USD away. The last 100 fills cover only 10 minutes and are almost all shorts (782k USD)."
+    }
+  },
+  "atr": {
+    "value": 976.0,
+    "period": 14,
+    "pct": 1.98,
+    "source": "OKX 4H candles, Wilder ATR14 on closed bars through the 03:00 bar (976.0/49,280.0)",
+    "asOf": "2026-12-26T07:00:00-05:00"
+  },
+  "timeframes": [
+    {
+      "tf": "15m",
+      "rsi": 54.8,
+      "macd": {
+        "line": 16.5,
+        "signal": -25.4,
+        "hist": 41.9
+      },
+      "emas": {
+        "ema20": 49177.3,
+        "ema50": 49265.0,
+        "ema100": 49333.2,
+        "ema200": 49067.2
+      },
+      "structure": "Rebounded from 48,666.7 to 49,467.8; over the EMA20, 50 and 200, just under the EMA100",
+      "bias": "neutral",
+      "source": "OKX BTC-USDT candles (Wilder RSI14, MACD 12-26-9, EMAs on 900 bars; last bar just opened)",
+      "asOf": "2026-12-26T07:00:00-05:00"
+    },
+    {
+      "tf": "1h",
+      "rsi": 48.7,
+      "macd": {
+        "line": -66.4,
+        "signal": -26.1,
+        "hist": -40.3
+      },
+      "emas": {
+        "ema20": 49341.6,
+        "ema50": 49093.0,
+        "ema100": 48377.0,
+        "ema200": 47615.2
+      },
+      "structure": "05:00 bar swept 48,666.7 and closed at 49,388.7. Price is just under the EMA20 and over the EMA50, 100 and 200",
+      "bias": "neutral",
+      "source": "OKX BTC-USDT candles (Wilder RSI14, MACD 12-26-9, EMAs on 900 bars; last bar just opened)",
+      "asOf": "2026-12-26T07:00:00-05:00"
+    },
+    {
+      "tf": "4h",
+      "rsi": 57.9,
+      "macd": {
+        "line": 745.9,
+        "signal": 807.7,
+        "hist": -61.8
+      },
+      "emas": {
+        "ema20": 48687.7,
+        "ema50": 47670.5,
+        "ema100": 48061.0,
+        "ema200": 51752.2
+      },
+      "structure": "Two closes in a row over 49,200 after the 49,026.0 close; over the EMA20, 50 and 100. MACD histogram is more negative (-61.8 vs -13.6)",
+      "bias": "neutral",
+      "source": "OKX BTC-USDT candles (Wilder RSI14, MACD 12-26-9, EMAs on 900 bars; last bar just opened)",
+      "asOf": "2026-12-26T07:00:00-05:00"
+    },
+    {
+      "tf": "daily",
+      "rsi": 47.5,
+      "macd": {
+        "line": -2039.9,
+        "signal": -3233.5,
+        "hist": 1193.6
+      },
+      "emas": {
+        "ema20": 48725.5,
+        "ema50": 55490.0,
+        "ema100": 62555.5,
+        "ema200": 68014.2
+      },
+      "structure": "Dipped under the EMA20 to 48,666.7 and came back over it; the daily bar closes at 19:00 COT. Far under the EMA50, 100 and 200",
+      "bias": "neutral",
+      "source": "OKX BTC-USDT candles (Wilder RSI14, MACD 12-26-9, EMAs on 900 bars; last bar open)",
+      "asOf": "2026-12-26T07:00:00-05:00"
+    }
+  ],
+  "operations": [
+    {
+      "horizon": "swing",
+      "market": "futures",
+      "action": "long",
+      "entry": [
+        48947.8
+      ],
+      "stop": 47671.0,
+      "tp": [
+        51000.0
+      ],
+      "rr": 1.61,
+      "confidence": 4,
+      "hold": "days-weeks"
+    },
+    {
+      "horizon": "position",
+      "market": "spot",
+      "action": "hold",
+      "entry": null,
+      "stop": 47671.0,
+      "tp": [
+        51000.0,
+        51752.2
+      ],
+      "rr": null,
+      "confidence": 4,
+      "hold": "weeks-months"
+    },
+    {
+      "horizon": "spot_core",
+      "market": "spot",
+      "action": "HOLD",
+      "entry": null,
+      "stop": 47671.0,
+      "tp": [],
+      "rr": null,
+      "confidence": 4,
+      "hold": "long-term"
+    }
+  ],
+  "scalpContext": {
+    "intradayBias": "Neutral: 15m over its EMA20, 1h just under its EMA20 at 49,342",
+    "longAbove": 49467.8,
+    "shortBelow": 48666.7,
+    "invalidates": 48163.1,
+    "note": "Scalp only the edges — live signals come from the chart, not this report."
+  },
+  "macro": {
+    "brent": {
+      "value": 90.8,
+      "changePct": 0.0
+    },
+    "dxy": {
+      "value": 106.064
+    },
+    "us10y": {
+      "value": 5.028
+    },
+    "etfFlows": {
+      "streakDays": 2,
+      "note": "Farside, re-read this run: Dec 24 +281.7M (FBTC +140.8M, IBIT +135.7M, BITB +5.2M), after +19.8M on Dec 23. Week of Dec 21-24: -216.6 -77.3 +19.8 +281.7 = +7.6M. No ETF trading until Monday Dec 28."
+    },
+    "liquidations": {
+      "longsUsd": 291,
+      "shortsUsd": 782020,
+      "skew": 1.52,
+      "traders": null,
+      "openInterestUsd": 1717905035,
+      "note": "OKX BTC-USDT-SWAP last 100 fills, only 05:53-06:03 COT, bkPx x sz x 0.01: 0.3k longs, 782k shorts. The feed limit cuts off the 05:06 dip, so long liquidations there are not counted. skew = OKX 1H long/short account ratio 1.52 at 06:00 (1.51 at midnight). Funding -0.0007% (was -0.0010%). OI 34,880 BTC vs 34,669 at midnight (+0.6%). Brent (Dec 25), DXY and US10Y (Dec 24) are CNBC last prints, markets closed."
+    },
+    "fearGreed": 15,
+    "earnings": []
+  },
+  "nonCrypto": {
+    "indices": [
+      {
+        "ticker": "QQQ",
+        "price": 680.84,
+        "changePct": 0.53,
+        "bias": "bullish",
+        "note": "Last close, market closed: Dec 24 2026 (early close 13:00 EST). Close and dcaSignal re-read and recomputed this run (Wilder RSI14 on 50 closes). Reopens Monday Dec 28.",
+        "dcaSignal": {
+          "percentileInMonth": 100,
+          "pctVs20dAvg": 3.62,
+          "pctFromHigh": 0.0,
+          "rsi14": 56.3,
+          "zone": "rich",
+          "note": "Computed from trailing daily closes — relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "QQQ — StockAnalysis",
+          "url": "https://stockanalysis.com/etf/qqq/"
+        }
+      },
+      {
+        "ticker": "VOO",
+        "price": 680.68,
+        "changePct": 0.78,
+        "bias": "bullish",
+        "note": "Last close, market closed: Dec 24 2026 (early close 13:00 EST). Close and dcaSignal re-read and recomputed this run (Wilder RSI14 on 50 closes). Reopens Monday Dec 28.",
+        "dcaSignal": {
+          "percentileInMonth": 100,
+          "pctVs20dAvg": 2.48,
+          "pctFromHigh": 0.0,
+          "rsi14": 56.6,
+          "zone": "rich",
+          "note": "Computed from trailing daily closes — relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "VOO — StockAnalysis",
+          "url": "https://stockanalysis.com/etf/voo/"
+        }
+      },
+      {
+        "ticker": "JPXN",
+        "price": 98.52,
+        "changePct": 0.16,
+        "bias": "neutral",
+        "note": "Last close, market closed: Dec 24 2026 (early close 13:00 EST). Close and dcaSignal re-read and recomputed this run (Wilder RSI14 on 50 closes). Reopens Monday Dec 28.",
+        "dcaSignal": {
+          "percentileInMonth": 79,
+          "pctVs20dAvg": 1.15,
+          "pctFromHigh": -1.28,
+          "rsi14": 54.2,
+          "zone": "rich",
+          "note": "Computed from trailing daily closes — relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "JPXN — StockAnalysis",
+          "url": "https://stockanalysis.com/etf/jpxn/"
+        }
+      }
+    ],
+    "stockWatchlist": []
+  },
+  "divergences": [],
+  "calibration": {
+    "priorReduceFired": false,
+    "actingHelped": null,
+    "rollingRecord": "Range 73% (n=381), bull 31% (n=59), bear 3% (n=32); last 30 graded 47% (playbook 2026-12-25).",
+    "note": "Midnight's 40% range call HIT (+0.68% over 4h55m, limit 1%), ending nine misses in a row. Neither gate fired: lowest 4H close 49,234.0 against 48,163, high 49,467.8 against 51,100."
+  },
+  "sources": [
+    {
+      "title": "OKX public API — ticker, candles, OI, funding, L/S, liquidations (07:00 COT)",
+      "url": "https://www.okx.com/api/v5/public/time"
+    },
+    {
+      "title": "Alternative.me — Fear & Greed (15)",
+      "url": "https://api.alternative.me/fng/?limit=2"
+    },
+    {
+      "title": "Farside — BTC ETF flows (Dec 24 +281.7M)",
+      "url": "https://farside.co.uk/btc/"
+    },
+    {
+      "title": "CNBC — Brent, DXY, US10Y (last prints, markets closed)",
+      "url": "https://www.cnbc.com/quotes/@LCO.1,.DXY,US10Y"
+    },
+    {
+      "title": "StockAnalysis — QQQ history (Dec 24 close)",
+      "url": "https://stockanalysis.com/etf/qqq/history/"
+    },
+    {
+      "title": "StockAnalysis — VOO history (Dec 24 close)",
+      "url": "https://stockanalysis.com/etf/voo/history/"
+    },
+    {
+      "title": "StockAnalysis — JPXN history (Dec 24 close)",
+      "url": "https://stockanalysis.com/etf/jpxn/history/"
+    },
+    {
+      "title": "CryptoTicker — crypto market Dec 26, Coinbase exploit",
+      "url": "https://cryptoticker.io/en/crypto-market-december-26-2026/"
+    }
+  ]
+}
