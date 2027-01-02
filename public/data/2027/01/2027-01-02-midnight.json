@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "2027-01-02-midnight",
+  "date": "2027-01-02",
+  "session": "midnight",
+  "generatedAt": "2027-01-02T02:06:00-05:00",
+  "asset": "BTC-USDT",
+  "overallBias": "range",
+  "biasTilt": "bearish",
+  "confidence": 3,
+  "priceSnapshot": {
+    "value": 46965.7,
+    "currency": "USD",
+    "changePct": 0.45,
+    "source": "OKX BTC-USDT ticker",
+    "asOf": "2027-01-02T02:04:33-05:00",
+    "note": "changePct vs yesterday's endday report: (46,965.7/46,756.7-1)x100 = +0.45%. Session range = OKX 1m bars 19:34-02:04 COT: high 47,406.0 at 22:10, low 46,588.1 at 19:40. The 46,397.8 low came at 19:26, before the endday report.",
+    "sessionRange": {
+      "low": 46588.1,
+      "high": 47406.0
+    }
+  },
+  "decisionBox": {
+    "position": "HOLD",
+    "reduceIf": {
+      "price": 46124.2,
+      "confirmation": "A 4H CLOSE under 46,124.2 (Dec 23 low) cancels the near long and leaves only the deep long at 44,464. No position to cut. Next closes: 03:00 and 07:00 COT."
+    },
+    "addIf": {
+      "price": 48600.0,
+      "confirmation": "A 4H CLOSE back over 48,600.0 (the line that broke on Jan 1) cancels the bounce short and says the breakdown failed."
+    },
+    "invalidatesAt": 46124.2,
+    "stopOrder": {
+      "recommended": false,
+      "price": 45245.2
+    },
+    "changed": "Still flat. Endday's range call HIT (+0.45%) and neither line fired. The near long zone top (46,570) was missed by 18 USD at 19:40. The 23:00 4H bar closed at 47,292.2, still under 47,705. Same three plans, moved slightly for the new ATR (879.0, was 869.0): long 46,124-46,565, deep long 44,464-45,210, short the bounce 48,170-48,600. Spot is empty, so no stop order is needed; 45,245.2 is only the planned stop of the near long."
+  },
+  "probabilities": {
+    "bullish": 28.0,
+    "range": 40.0,
+    "bearish": 32.0
+  },
+  "levels": {
+    "support": [
+      46588.1,
+      46397.8,
+      46124.2,
+      44464.2,
+      43826.1
+    ],
+    "resistance": [
+      47406.0,
+      47705.1,
+      48600.0,
+      49657.1,
+      51725.6
+    ],
+    "liquidation": [
+      {
+        "price": 46750,
+        "side": "below",
+        "intensity": "high",
+        "magnet": false,
+        "note": "OKX realized fills 19:46-01:41 COT, bkPx x sz x 0.01: 1.28M USD LONGS and 0.00M USD SHORTS liquidated at 46,700-46,799 (middle of that bucket; already cleared)"
+      },
+      {
+        "price": 46850,
+        "side": "below",
+        "intensity": "medium",
+        "magnet": false,
+        "note": "OKX realized fills 19:46-01:41 COT, bkPx x sz x 0.01: 0.80M USD LONGS and 0.14M USD SHORTS liquidated at 46,800-46,899 (middle of that bucket; already cleared)"
+      },
+      {
+        "price": 46950,
+        "side": "below",
+        "intensity": "medium",
+        "magnet": false,
+        "note": "OKX realized fills 19:46-01:41 COT, bkPx x sz x 0.01: 0.41M USD LONGS and 0.17M USD SHORTS liquidated at 46,900-46,999 (middle of that bucket; already cleared)"
+      },
+      {
+        "price": 46496.0,
+        "side": "below",
+        "intensity": "medium",
+        "magnet": true,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (100x long)"
+      },
+      {
+        "price": 47435.4,
+        "side": "above",
+        "intensity": "medium",
+        "magnet": true,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (100x short)"
+      },
+      {
+        "price": 46026.4,
+        "side": "below",
+        "intensity": "high",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (50x long)"
+      },
+      {
+        "price": 47905.0,
+        "side": "above",
+        "intensity": "high",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (50x short)"
+      },
+      {
+        "price": 45087.1,
+        "side": "below",
+        "intensity": "medium",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (25x long)"
+      },
+      {
+        "price": 48844.3,
+        "side": "above",
+        "intensity": "medium",
+        "magnet": false,
+        "note": "Estimated leverage-bracket magnet — not exchange resting-order data (25x short)"
+      }
+    ],
+    "liquidityMagnet": {
+      "nearestAbove": 47435.4,
+      "nearestBelow": 46496.0,
+      "pull": "down",
+      "source": "OKX realized liquidations + leverage-bracket estimates",
+      "asOf": "2027-01-02T02:04:33-05:00",
+      "note": "Brackets L in {25,50,100}: long = P x (1-1/L), short = P x (1+1/L), P = 46,965.7. Equally far by construction. Pull is a judgement: long/short accounts are at 2.30 and OI grew 1.9% on a weak bounce, so there is more long fuel below."
+    }
+  },
+  "atr": {
+    "value": 879.0,
+    "period": 14,
+    "pct": 1.87,
+    "source": "OKX 4H candles, Wilder ATR14 on closed bars through the bar that closed at 23:00 COT (879.0/46,965.7)",
+    "asOf": "2027-01-02T02:04:33-05:00"
+  },
+  "timeframes": [
+    {
+      "tf": "15m",
+      "rsi": 39.6,
+      "macd": {
+        "line": -164.4,
+        "signal": -189.3,
+        "hist": 24.9
+      },
+      "emas": {
+        "ema20": 47067.7,
+        "ema50": 47529.9,
+        "ema100": 48131.9,
+        "ema200": 48672.2
+      },
+      "structure": "Bounce to 47,406 failed, then a dip to 46,721.9 in the 00:00 hour. Just under the EMA20; MACD histogram is slightly positive",
+      "bias": "bearish",
+      "source": "OKX BTC-USDT candles (Wilder RSI14, MACD 12-26-9, EMAs on 1,000 bars; last bar open)",
+      "asOf": "2027-01-02T02:04:33-05:00"
+    },
+    {
+      "tf": "1h",
+      "rsi": 27.2,
+      "macd": {
+        "line": -666.0,
+        "signal": -578.6,
+        "hist": -87.4
+      },
+      "emas": {
+        "ema20": 47835.7,
+        "ema50": 48603.2,
+        "ema100": 48863.9,
+        "ema200": 48711.1
+      },
+      "structure": "Flat base between 46,588 and 47,406 after the waterfall. Under all four EMAs and still oversold",
+      "bias": "bearish",
+      "source": "OKX BTC-USDT candles (Wilder RSI14, MACD 12-26-9, EMAs on 1,000 bars; last bar open)",
+      "asOf": "2027-01-02T02:04:33-05:00"
+    },
+    {
+      "tf": "4h",
+      "rsi": 33.1,
+      "macd": {
+        "line": -306.3,
+        "signal": 25.3,
+        "hist": -331.7
+      },
+      "emas": {
+        "ema20": 48773.4,
+        "ema50": 48686.4,
+        "ema100": 48568.2,
+        "ema200": 50844.5
+      },
+      "structure": "The 23:00 close was 47,292.2, a second close under the 47,705 floor. Under all four EMAs; the EMA20, EMA50 and EMA100 sit together at 48,568-48,773",
+      "bias": "bearish",
+      "source": "OKX BTC-USDT candles (Wilder RSI14, MACD 12-26-9, EMAs on 1,200 bars; last bar open)",
+      "asOf": "2027-01-02T02:04:33-05:00"
+    },
+    {
+      "tf": "daily",
+      "rsi": 41.8,
+      "macd": {
+        "line": -1119.1,
+        "signal": -1651.0,
+        "hist": 531.9
+      },
+      "emas": {
+        "ema20": 48589.0,
+        "ema50": 53792.3,
+        "ema100": 60727.9,
+        "ema200": 66701.2
+      },
+      "structure": "The Jan 2 UTC bar holds 46,397.8-47,406.0, under the EMA20. Next swing low is 46,124.2 (Dec 23)",
+      "bias": "bearish",
+      "source": "OKX BTC-USDT candles (Wilder RSI14, MACD 12-26-9, EMAs on 1,000 bars; last bar open)",
+      "asOf": "2027-01-02T02:04:33-05:00"
+    }
+  ],
+  "operations": [
+    {
+      "horizon": "swing",
+      "market": "futures",
+      "action": "wait",
+      "entry": [
+        46565.0
+      ],
+      "stop": 45245.2,
+      "tp": [
+        48550.0
+      ],
+      "rr": 1.5,
+      "confidence": 3,
+      "hold": "days-weeks"
+    },
+    {
+      "horizon": "position",
+      "market": "spot",
+      "action": "hold",
+      "entry": null,
+      "stop": null,
+      "tp": [],
+      "rr": null,
+      "confidence": 3,
+      "hold": "weeks-months"
+    },
+    {
+      "horizon": "spot_core",
+      "market": "spot",
+      "action": "HOLD",
+      "entry": null,
+      "stop": null,
+      "tp": [],
+      "rr": null,
+      "confidence": 3,
+      "hold": "long-term"
+    }
+  ],
+  "scalpContext": {
+    "intradayBias": "Weak base under 47,705; bounces are sells until it is reclaimed",
+    "longAbove": 47705.1,
+    "shortBelow": 46397.8,
+    "invalidates": 48600.0,
+    "note": "Scalp only the edges — live signals come from the chart, not this report."
+  },
+  "macro": {
+    "brent": {
+      "value": 90.33,
+      "changePct": null
+    },
+    "dxy": {
+      "value": 107.44
+    },
+    "us10y": {
+      "value": 5.2
+    },
+    "etfFlows": {
+      "streakDays": 1,
+      "note": "Farside: last complete day Dec 30 at +53.2M. Dec 31 still reads -32.4M (IBIT -6.7M, FBTC -25.7M) with BRRR blank, so it stays provisional. Weekend; next US session Mon Jan 4."
+    },
+    "liquidations": {
+      "longsUsd": 2686871,
+      "shortsUsd": 646696,
+      "skew": 2.3,
+      "traders": null,
+      "openInterestUsd": 1589227375,
+      "note": "OKX BTC-USDT-SWAP, 494 fills since the endday report (19:46-01:41 COT; the feed was paged back to 19:33, so the window is complete), bkPx x sz x 0.01. skew = OKX 1H long/short account ratio 2.30 at 01:00 (2.26 at 19:00, peak 2.35 at 20:00). Funding +0.0035% (was -0.0049%). OI 33,858 BTC vs 33,215 at endday (+1.9%). Brent (Mar contract), DXY and US10Y from CNBC, read about 02:05 COT: last quotes, markets closed since BEFORE the strikes. Brent shows unchanged, so changePct is null. Oil perpetuals on Hyperliquid were reported up more than 7% near 86 USD; that is not the Brent contract."
+    },
+    "fearGreed": 12,
+    "earnings": []
+  },
+  "nonCrypto": {
+    "indices": [
+      {
+        "ticker": "QQQ",
+        "price": 662.52,
+        "changePct": -1.06,
+        "bias": "neutral",
+        "note": "Dec 31 close, last close, market closed (re-read on StockAnalysis, unchanged). Next session Mon Jan 4. dcaSignal carried from the endday report, same closes.",
+        "dcaSignal": {
+          "percentileInMonth": 66,
+          "pctVs20dAvg": 0.53,
+          "pctFromHigh": -2.69,
+          "rsi14": 48.4,
+          "zone": "fair",
+          "note": "Computed from trailing daily closes — relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "QQQ — StockAnalysis",
+          "url": "https://stockanalysis.com/etf/qqq/"
+        }
+      },
+      {
+        "ticker": "VOO",
+        "price": 665.01,
+        "changePct": -0.87,
+        "bias": "neutral",
+        "note": "Dec 31 close, last close, market closed (re-read on StockAnalysis, unchanged). Next session Mon Jan 4. dcaSignal carried from the endday report, same closes.",
+        "dcaSignal": {
+          "percentileInMonth": 67,
+          "pctVs20dAvg": 0.19,
+          "pctFromHigh": -2.3,
+          "rsi14": 47.0,
+          "zone": "fair",
+          "note": "Computed from trailing daily closes — relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "VOO — StockAnalysis",
+          "url": "https://stockanalysis.com/etf/voo/"
+        }
+      },
+      {
+        "ticker": "JPXN",
+        "price": 98.26,
+        "changePct": -0.62,
+        "bias": "neutral",
+        "note": "Dec 31 close, last close, market closed (re-read on StockAnalysis, unchanged). Next session Mon Jan 4. dcaSignal carried from the endday report, same closes.",
+        "dcaSignal": {
+          "percentileInMonth": 75,
+          "pctVs20dAvg": 0.89,
+          "pctFromHigh": -1.54,
+          "rsi14": 51.8,
+          "zone": "rich",
+          "note": "Computed from trailing daily closes — relative-cheapness for monthly DCA, not a bottom call."
+        },
+        "source": {
+          "title": "JPXN — StockAnalysis",
+          "url": "https://stockanalysis.com/etf/jpxn/"
+        }
+      }
+    ],
+    "stockWatchlist": []
+  },
+  "divergences": [],
+  "calibration": {
+    "priorReduceFired": false,
+    "actingHelped": null,
+    "rollingRecord": "Range 73% (n=402), bull 31% (n=59), bear 3% (n=32); last 30 graded 60% (playbook 2027-01-01).",
+    "note": "Endday's 40% range call HIT: +0.45% over 6h31m (limit 1%). Neither line fired: no 4H close under 46,124.2 or over 48,600. No trade zone was touched; the session low of 46,588.1 stopped 18 USD above the near long zone."
+  },
+  "sources": [
+    {
+      "title": "OKX public API — ticker, candles, OI, funding, L/S, liquidations (02:04 COT)",
+      "url": "https://www.okx.com/api/v5/public/time"
+    },
+    {
+      "title": "Alternative.me — Fear & Greed (12)",
+      "url": "https://api.alternative.me/fng/?limit=2"
+    },
+    {
+      "title": "Farside — BTC ETF flows (Dec 30 +53.2M; Dec 31 provisional -32.4M)",
+      "url": "https://farside.co.uk/btc/"
+    },
+    {
+      "title": "CNBC — Brent, DXY, US10Y (Dec 31 last quotes)",
+      "url": "https://www.cnbc.com/quotes/@LCO.1,.DXY,US10Y"
+    },
+    {
+      "title": "QQQ — StockAnalysis history",
+      "url": "https://stockanalysis.com/etf/qqq/history/"
+    },
+    {
+      "title": "VOO — StockAnalysis history",
+      "url": "https://stockanalysis.com/etf/voo/history/"
+    },
+    {
+      "title": "JPXN — StockAnalysis history",
+      "url": "https://stockanalysis.com/etf/jpxn/history/"
+    },
+    {
+      "title": "The Times of Israel — liveblog, Jan 2, 2027",
+      "url": "https://www.timesofisrael.com/liveblog-january-2-2027/"
+    },
+    {
+      "title": "ClickOnDetroit — The Latest: Iran war reignited",
+      "url": "https://www.clickondetroit.com/news/world/2027/01/02/the-latest-iran-war-reignited-with-new-strikes-from-us-and-israel/"
+    },
+    {
+      "title": "CNN — live updates (search summary only, page not readable)",
+      "url": "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes"
+    },
+    {
+      "title": "FxBrokerTrust — Oil rises 7%, Bitcoin below $47,000",
+      "url": "https://www.fxbrokertrust.com/insights/oil-rises-7-bitcoin-below-47000-after-iran-strikes"
+    }
+  ]
+}
